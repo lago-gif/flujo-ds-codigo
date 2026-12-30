@@ -11,3 +11,7 @@ Las reglas de trabajo están en [AGENTS.md](AGENTS.md).
 | `npm run storybook` | Abre Storybook en http://localhost:6006 |
 | `npm run build-storybook` | Genera Storybook como web, en `storybook-static/` |
 | `npm run typecheck` | Comprueba que el código no tiene errores de tipos |
+
+Al fusionar en `main`, Storybook se publica en https://lago-gif.github.io/flujo-ds-codigo/
+
+Con Storybook abierto, Claude puede consultar los componentes en http://localhost:6006/mcp (MCP de Storybook).
