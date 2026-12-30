@@ -1,0 +1,35 @@
+/* Los valores sin variable (letra, grosores y opacidad) no tienen token: ver GAPS.md */
+.button {
+  padding: var(--component-button-padding-y) var(--component-button-padding-x);
+  border: 1px solid transparent;
+  border-radius: var(--component-button-radius);
+  font: 600 1rem/1.5 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.button--primary {
+  background: var(--component-button-background-primary-default);
+  color: var(--component-button-text-primary);
+}
+.button--primary:hover:not(:disabled) {
+  background: var(--component-button-background-primary-hover);
+}
+
+.button--secondary {
+  background: var(--component-button-background-secondary);
+  border-color: var(--component-button-text-secondary);
+  color: var(--component-button-text-secondary);
+}
+.button--secondary:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--component-button-text-secondary);
+  outline-offset: 2px;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
