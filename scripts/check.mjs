@@ -7,6 +7,13 @@ const problems = [];
 const fail = (title, detail, fix) => problems.push({ title, detail, fix });
 
 const read = (file) => readFileSync(file, "utf8");
+const readJson = (file) => {
+  try {
+    return JSON.parse(read(file));
+  } catch (error) {
+    throw new Error(`${file}: ${error.message}`);
+  }
+};
 const list = (values) => values.join(", ");
 const sameValues = (a, b) => list([...a].sort()) === list([...b].sort());
 
@@ -80,7 +87,7 @@ function propsInCode(name, code) {
 
 function compareProps(name, contract, other, place, fix) {
   for (const prop of new Set([...Object.keys(contract), ...Object.keys(other)])) {
-    const title = `${name}: la propiedad "${prop}" no coincide entre el contrato y ${place}`;
+    const title = `${name}: la propiedad "${prop}" no coincide entre el contrato y ${place === "Figma" ? "Figma" : "el código"}`;
     const expected = contract[prop];
     const found = other[prop];
     if (!expected || !found) {
@@ -103,10 +110,10 @@ function compareProps(name, contract, other, place, fix) {
 }
 
 function checkProps({ values }) {
-  const figma = JSON.parse(read("figma/components.json"));
+  const figma = readJson("figma/components.json");
   const contracts = readdirSync("contracts")
     .filter((file) => file.endsWith(".json"))
-    .map((file) => ({ path: `contracts/${file}`, ...JSON.parse(read(`contracts/${file}`)) }));
+    .map((file) => ({ path: `contracts/${file}`, ...readJson(`contracts/${file}`) }));
 
   for (const { path, name, file, props, tokens } of contracts) {
     for (const token of tokens) {
@@ -136,7 +143,7 @@ function checkProps({ values }) {
 
 // 4. Los tokens valen lo mismo en GitHub y en la foto de Figma
 function checkVariables({ values }) {
-  const figma = JSON.parse(read("figma/variables.json"));
+  const figma = readJson("figma/variables.json");
   for (const token of new Set([...values.keys(), ...Object.keys(figma)])) {
     const inFigma = figma[token];
     // En un color, #1D4ED8 y #1d4ed8 son lo mismo
