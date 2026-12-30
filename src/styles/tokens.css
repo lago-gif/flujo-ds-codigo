@@ -1,0 +1,25 @@
+/* Generado por npm run tokens. No editar a mano. */
+:root {
+  --primitive-color-blue-600: #1d4ed8;
+  --primitive-color-blue-700: #1e40af;
+  --primitive-color-white: #ffffff;
+  --primitive-space-200: 8px;
+  --primitive-space-400: 16px;
+  --primitive-radius-200: 8px;
+  --semantic-color-background-brand-default: var(--primitive-color-blue-600);
+  --semantic-color-background-brand-hover: var(--primitive-color-blue-700);
+  --semantic-color-background-neutral: var(--primitive-color-white);
+  --semantic-color-text-brand: var(--primitive-color-blue-600);
+  --semantic-color-text-inverted: var(--primitive-color-white);
+  --semantic-space-action-x: var(--primitive-space-400);
+  --semantic-space-action-y: var(--primitive-space-200);
+  --semantic-radius-action: var(--primitive-radius-200);
+  --component-button-background-primary-default: var(--semantic-color-background-brand-default);
+  --component-button-background-primary-hover: var(--semantic-color-background-brand-hover);
+  --component-button-background-secondary: var(--semantic-color-background-neutral);
+  --component-button-text-primary: var(--semantic-color-text-inverted);
+  --component-button-text-secondary: var(--semantic-color-text-brand);
+  --component-button-padding-x: var(--semantic-space-action-x);
+  --component-button-padding-y: var(--semantic-space-action-y);
+  --component-button-radius: var(--semantic-radius-action);
+}
