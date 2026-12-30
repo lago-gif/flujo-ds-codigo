@@ -1,0 +1,24 @@
+/* La letra, el espacio de pantalla y el enlace no tienen token o componente propio: ver GAPS.md */
+.reserva {
+  display: flex;
+  flex-direction: column;
+  gap: var(--primitive-space-200);
+  padding: var(--primitive-space-400);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+.reserva > :is(h2, p) {
+  margin: 0;
+}
+
+.reserva__acciones {
+  display: flex;
+  flex-direction: column;
+  gap: var(--primitive-space-200);
+  margin-top: var(--primitive-space-200);
+}
+
+.reserva a {
+  padding: var(--semantic-space-action-y) var(--semantic-space-action-x);
+  color: var(--semantic-color-text-brand);
+  text-align: center;
+}
