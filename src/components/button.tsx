@@ -7,7 +7,7 @@ type NativeProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className" | "
 
 export interface ButtonProps extends NativeProps {
   /** Jerarquía de la acción. Un solo primary por grupo de acciones. */
-  variant?: "primary" | "secondary";
+  variant?: "primary" | "secondary" | "ghost";
   /** Desactiva el botón. */
   disabled?: boolean;
   /** Texto del botón. Empieza por un verbo y dice qué va a pasar. */

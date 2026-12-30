@@ -20,6 +20,11 @@ export const Secondary: Story = {
   args: { variant: "secondary", children: "Guardar en favoritos" },
 };
 
+/** Una acción de poco peso, sin fondo ni borde. Si lleva a otra página, es un enlace. */
+export const Ghost: Story = {
+  args: { variant: "ghost", children: "Quitar filtros" },
+};
+
 /** La acción todavía no está disponible: el botón no responde al clic. */
 export const Disabled: Story = {
   args: { disabled: true, children: "Confirmar compra" },
