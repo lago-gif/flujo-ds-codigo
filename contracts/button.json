@@ -4,7 +4,7 @@
   "purpose": "Lanzar una acción en la pantalla actual: guardar, enviar, confirmar.",
   "neverUseFor": "Navegar a otra página. Para eso, un enlace.",
   "props": {
-    "variant": { "values": ["primary", "secondary"], "default": "primary" },
+    "variant": { "values": ["primary", "secondary", "ghost"], "default": "primary" },
     "disabled": { "values": [false, true], "default": false },
     "children": { "type": "text", "required": true, "example": "Guardar cambios" }
   },
@@ -14,12 +14,14 @@
     "component.button.background.secondary",
     "component.button.text.primary",
     "component.button.text.secondary",
+    "component.button.text.ghost",
     "component.button.padding-x",
     "component.button.padding-y",
     "component.button.radius"
   ],
   "rules": [
     "Un solo primary por grupo de acciones.",
+    "ghost es para acciones de poco peso, como quitar filtros. Si lleva a otra página, es un enlace.",
     "El texto empieza por un verbo y dice qué va a pasar.",
     "El foco de teclado siempre se ve.",
     "Con disabled, el botón no responde al clic ni cambia con el ratón encima."

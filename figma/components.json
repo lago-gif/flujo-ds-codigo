@@ -3,7 +3,7 @@
     "file": "https://www.figma.com/design/TiYh9GHCW0gSZ4KsWyGQaf/ds-code?node-id=4-35",
     "syncedAt": "2026-12-30",
     "props": {
-      "variant": { "type": "VARIANT", "values": ["primary", "secondary"], "default": "primary" },
+      "variant": { "type": "VARIANT", "values": ["primary", "secondary", "ghost"], "default": "primary" },
       "disabled": { "type": "VARIANT", "values": ["false", "true"], "default": "false" },
       "children": { "type": "TEXT", "default": "Guardar cambios" }
     }

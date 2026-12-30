@@ -1,7 +1,7 @@
 /* Generado por npm run tokens. No editar a mano. */
 :root {
-  --primitive-color-blue-600: #1d4ed8;
-  --primitive-color-blue-700: #1e40af;
+  --primitive-color-blue-600: #0369a1;
+  --primitive-color-blue-700: #075985;
   --primitive-color-white: #ffffff;
   --primitive-space-200: 8px;
   --primitive-space-400: 16px;
@@ -19,6 +19,7 @@
   --component-button-background-secondary: var(--semantic-color-background-neutral);
   --component-button-text-primary: var(--semantic-color-text-inverted);
   --component-button-text-secondary: var(--semantic-color-text-brand);
+  --component-button-text-ghost: var(--semantic-color-text-brand);
   --component-button-padding-x: var(--semantic-space-action-x);
   --component-button-padding-y: var(--semantic-space-action-y);
   --component-button-radius: var(--semantic-radius-action);
