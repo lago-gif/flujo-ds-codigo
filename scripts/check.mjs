@@ -1,5 +1,5 @@
-// npm run check: falla si tokens, contrato, código y la foto de Figma no dicen lo mismo.
-// Manda GitHub (tokens/ y contracts/). La foto de Figma son los dos archivos de figma/.
+// npm run check: falla si tokens, contrato, código y la lista de Figma no dicen lo mismo.
+// Manda GitHub (tokens/ y contracts/). La lista de Figma son los dos archivos de figma/.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { OUTPUT, SOURCE, cssName, readTokens } from "./tokens.mjs";
 
@@ -17,7 +17,7 @@ const readJson = (file) => {
 const list = (values) => values.join(", ");
 const sameValues = (a, b) => list([...a].sort()) === list([...b].sort());
 
-const FIX_FIGMA = "manda GitHub. Pide a Claude que corrija Figma y actualice la foto";
+const FIX_FIGMA = "manda GitHub. Pide a Claude que corrija Figma y actualice la lista";
 const FIX_CODE = "manda el contrato. Corrige el código, o decide en una PR cambiar el contrato";
 
 // 1. tokens.css está al día
@@ -68,7 +68,7 @@ function checkStyles({ values }) {
   }
 }
 
-// 3. Las props coinciden en contrato, código y foto de Figma
+// 3. Las props coinciden en contrato, código y lista de Figma
 
 // Lee las props de "export interface ButtonProps { … }" y sus valores por defecto de "function Button({ … })"
 function propsInCode(name, code) {
@@ -125,7 +125,7 @@ function checkProps({ values }) {
     else fail(`${name}: no encuentro sus propiedades en el código`, [`Busco ${name}Props y ${name} en ${file}`], FIX_CODE);
 
     if (figma[name]) compareProps(name, props, figma[name].props, "Figma", FIX_FIGMA);
-    else fail(`${name}: no está en la foto de Figma`, ["figma/components.json"], FIX_FIGMA);
+    else fail(`${name}: no está en la lista de Figma`, ["figma/components.json"], FIX_FIGMA);
   }
 
   for (const name of Object.keys(figma)) {
@@ -141,7 +141,7 @@ function checkProps({ values }) {
   }
 }
 
-// 4. Los tokens valen lo mismo en GitHub y en la foto de Figma
+// 4. Los tokens valen lo mismo en GitHub y en la lista de Figma
 function checkVariables({ values }) {
   const figma = readJson("figma/variables.json");
   for (const token of new Set([...values.keys(), ...Object.keys(figma)])) {
@@ -178,4 +178,4 @@ if (problems.length) {
   console.error(problems.length === 1 ? "1 problema" : `${problems.length} problemas`);
   process.exit(1);
 }
-console.log("✓ Tokens, contrato, código y foto de Figma coinciden");
+console.log("✓ Tokens, contrato, código y lista de Figma coinciden");
