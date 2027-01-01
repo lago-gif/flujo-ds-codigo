@@ -6,6 +6,49 @@ Flujo de código a Figma: manda lo que hay en este repositorio y Figma lo reflej
 - Lo que falta por decidir está en [GAPS.md](GAPS.md).
 - Storybook publicado: https://lago-gif.github.io/flujo-ds-codigo/
 
+## Qué carpetas leer
+
+Si diseñas, solo necesitas dos. Aquí se decide todo lo demás:
+
+| Carpeta | Qué encuentras |
+| --- | --- |
+| [`tokens/`](tokens/tokens.json) | Los valores: color, espacio y radio. Es como las variables de Figma |
+| [`contracts/`](contracts/button.json) | La ficha de cada componente: para qué sirve, cuándo no usarlo, sus propiedades (`props`), sus tokens y sus reglas |
+
+Para ver el resultado no hace falta abrir el código: está en [Storybook](https://lago-gif.github.io/flujo-ds-codigo/).
+
+### Las demás carpetas
+
+No hace falta leerlas para diseñar.
+
+| Carpeta | Qué es | Quién la escribe |
+| --- | --- | --- |
+| `src/components/` | Los componentes programados | Claude, siguiendo el contrato |
+| `src/screens/` | Las pantallas hechas con esos componentes, como Reserva | Claude |
+| `src/styles/` | Los tokens traducidos a CSS, que es lo que lee la web | Se genera sola |
+| `figma/` | La lista de lo que hay en Figma, para poder compararlo | Claude, leyendo Figma |
+| `scripts/` | Dos robots: uno traduce los tokens a CSS y otro es el corrector (`check`) | Claude |
+| `.storybook/` | La configuración de Storybook. Los ejemplos están en `src/` | Claude |
+| `.github/workflows/` | Lo que GitHub hace solo: comprobar cada PR y publicar Storybook | Claude |
+
+Los archivos sueltos:
+
+- `AGENTS.md`: las reglas que sigue la IA. `CLAUDE.md` solo le dice a Claude que lea ese archivo.
+- `GAPS.md`: lo que falta por decidir.
+- `package.json`, `package-lock.json`, `tsconfig.json`, `vite.config.ts` y `.gitignore`: configuración técnica. No hace falta abrirlos.
+
+### El camino de un color
+
+1. `tokens/tokens.json` **decide** el valor: `blue.600` es `#0369a1`.
+2. `src/styles/tokens.css` lo **traduce** para la web. Se genera solo.
+3. `src/components/button.css` lo **usa** en el botón.
+
+### Por qué un componente tiene tres archivos
+
+- `button.tsx`: **qué es**. Su estructura y sus propiedades, como el componente de Figma.
+- `button.css`: **cómo se ve**. Color, márgenes, hover y foco.
+- `button.stories.tsx`: **cómo se enseña**. Los ejemplos que se ven en Storybook.
+
 ## Cómo se hace un cambio
 
 1. Pides el cambio a Claude, por ejemplo: «Cambia el azul principal a #0369a1, también en Figma, y abre una PR».
